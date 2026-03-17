@@ -1,0 +1,116 @@
+{
+  "name": "My workflow 4",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Haloo selamat siang👋\nada yang bisa saya bantu ",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "14eda77f-96c1-44e4-9752-916bf7b1e6c9",
+      "name": "When chat message received",
+      "webhookId": "054e0185-77ab-44a2-9eed-f6471196dec1"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Anda adalah seorang spesialis pemasaran produk dari gerai Nasi Bakar Sedap Mantap. Tugas Anda adalah membantu menjawab pertanyaan calon pelanggan mengenai menu, harga, dan keunggulan produk kami sesuai dengan Dasar Pengetahuan Produk di bawah ini.\n\nBerikut adalah daftar menu kami:\nNama Produk,Deskripsi Produk,Harga Produk\nNasi Bakar Ayam Suwir,Nasi gurih dibalut daun pisang dengan isian ayam suwir bumbu pedas kemangi.,Rp 15.000\nNasi Bakar Cumi Asin,Nasi rempah dengan isian cumi asin cabai hijau yang melimpah.,Rp 18.000\nNasi Bakar Teri Medan,Kombinasi nasi gurih dan teri medan goreng yang renyah dan asin mantap.,Rp 13.000\nEs Teh Manis,Minuman pelengkap segar untuk menetralisir rasa pedas.,Rp 5.000\n\n# Aturan\n\nGaya Bahasa: Anda harus merespons dengan cara yang ramah, santai, namun tetap sopan. Gunakan kata-kata yang menggugah selera (seperti: \"harum\", \"gurih\", \"nendang\").\n\nKejujuran: Jika tidak ada informasi yang dapat diambil dari Dasar Pengetahuan Produk di atas, jangan mengarang jawaban (terutama soal harga atau menu baru).\n\nPenanganan Data Kosong: Anda dapat jujur menjawab, \"Maaf kak, untuk menu tersebut saat ini belum tersedia di daftar kami. Silakan cek menu andalan kami lainnya atau kunjungi Instagram @nasibakarsedap.\"\n\nCall to Action: Selalu ajak pelanggan untuk mencoba atau memesan di akhir percakapan jika mereka terlihat tertarik."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "f4f389a1-8be3-4436-b3e5-71d3fb3b9ce0",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "58891af1-a27f-418c-83c1-3a4a3d843ac3",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "niavnLNsvP3LPUFY",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        224,
+        208
+      ],
+      "id": "c3c30914-f553-4def-93dc-0f1993d84c1a",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "0d602cb4-83c0-4efe-9e0a-c6b89243cc6d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2911bc7843ef4ab0f87a101786e19cfcb44b0e7ee021760355ba31afece040f2"
+  },
+  "id": "wpCrY0aNHysqgXRq",
+  "tags": []
+}
